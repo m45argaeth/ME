@@ -16,6 +16,7 @@ export function SiteHeader() {
   const pathname = usePathname()
   const { locale, t } = useI18n()
   const ui = UI[locale]
+  const Icon = SITE.icon
   const [open, setOpen] = React.useState(false)
 
   const nav = [
@@ -35,7 +36,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <SITE.icon className="h-5 w-5" />
+            <Icon className="h-5 w-5" />
           </span>
           <span className="font-semibold tracking-tight">{SITE.name}</span>
         </Link>

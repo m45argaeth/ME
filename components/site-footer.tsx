@@ -9,6 +9,7 @@ import { SITE, UI, PORTFOLIO, AUTHOR } from "@/lib/site-config"
 export function SiteFooter() {
   const { locale, t } = useI18n()
   const ui = UI[locale]
+  const Icon = SITE.icon
   const year = new Date().getFullYear()
 
   return (
@@ -18,7 +19,7 @@ export function SiteFooter() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <SITE.icon className="h-5 w-5" />
+                <Icon className="h-5 w-5" />
               </span>
               <span className="font-semibold tracking-tight">{SITE.name}</span>
             </div>

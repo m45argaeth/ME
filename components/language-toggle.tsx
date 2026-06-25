@@ -1,33 +1,28 @@
 "use client"
 
-import * as React from "react"
-import { useI18n } from "@/lib/i18n"
-import { LOCALES } from "@/lib/i18n"
-import { Button } from "@/components/ui/button"
+import { LOCALES, useI18n } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 export function LanguageToggle() {
   const { locale, setLocale } = useI18n()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null
-
-  const toggleLocale = () => {
-    const nextLocale = locale === "id" ? "en" : "id"
-    setLocale(nextLocale)
-  }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleLocale}
-      aria-label="Toggle language"
-    >
-      <span className="text-sm font-mono font-semibold">{locale === "id" ? "EN" : "ID"}</span>
-    </Button>
+    <div className="inline-flex items-center rounded-full border border-border p-0.5">
+      {LOCALES.map((loc) => (
+        <button
+          key={loc}
+          type="button"
+          onClick={() => setLocale(loc)}
+          className={cn(
+            "rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-colors",
+            locale === loc
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {loc}
+        </button>
+      ))}
+    </div>
   )
 }
